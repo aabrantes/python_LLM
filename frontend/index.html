@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧠 RAG Agent - Artigos Científicos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🧠 RAG Agent</h1>
+        <p class="subtitle">Q&A inteligente em artigos científicos</p>
+        <div class="status" id="connection-status">
+          <span class="dot"></span>
+          <span id="status-text">Conectando...</span>
+        </div>
+      </div>
+      <button id="new-chat-btn" class="btn btn-secondary" title="Nova conversa">
+        ✨ Novo Chat
+      </button>
+    </header>
+
+    <!-- Chat Container -->
+    <main class="chat-container" id="chat-container">
+      <!-- Mensagens serão inseridas aqui -->
+      <div class="message system">
+        <div class="message-content">
+          👋 Olá! Sou seu assistente especializado no artigo 
+          <strong>"Open Foundation and Fine-Tuned Chat Models"</strong>.
+          <br><br>
+          Posso ajudar com:
+          <ul>
+            <li>📋 Resumos e visão geral do trabalho</li>
+            <li>🔍 Detalhes de metodologia e resultados</li>
+            <li>📊 Comparações entre modelos</li>
+            <li>❓ Explicações de conceitos técnicos</li>
+          </ul>
+          <br>
+          <em>Dica: Seja específico para respostas mais precisas!</em>
+        </div>
+      </div>
+    </main>
+
+    <!-- Input Area -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea 
+          id="user-input" 
+          placeholder="Digite sua pergunta sobre o artigo..." 
+          rows="1"
+          maxlength="2000"
+        ></textarea>
+        <button id="send-btn" class="btn btn-primary" disabled>
+          ➤
+        </button>
+      </div>
+      <div class="input-hints">
+        <span>Shift+Enter para nova linha</span>
+        <span>•</span>
+        <span id="char-count">0/2000</span>
+      </div>
+    </footer>
+
+    <!-- Sources Panel (colapsável) -->
+    <aside class="sources-panel" id="sources-panel">
+      <div class="sources-header">
+        <h3>📚 Fontes Consultadas</h3>
+        <button id="toggle-sources" class="btn-icon">▼</button>
+      </div>
+      <div class="sources-list" id="sources-list">
+        <!-- Fontes serão inseridas aqui -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Templates (para clonagem via JS) -->
+  <template id="message-user-template">
+    <div class="message user">
+      <div class="message-content"></div>
+    </div>
+  </template>
+
+  <template id="message-assistant-template">
+    <div class="message assistant">
+      <div class="message-header">
+        <span class="avatar">🤖</span>
+        <span class="thinking" style="display:none">💭 Pensando...</span>
+      </div>
+      <div class="message-content"></div>
+      <div class="message-sources" style="display:none">
+        <small>Fontes: <span class="sources-links"></span></small>
+      </div>
+    </div>
+  </template>
+
+  <template id="source-item-template">
+    <div class="source-item">
+      <div class="source-meta">
+        <span class="source-section"></span>
+        <span class="source-page"></span>
+      </div>
+      <p class="source-preview"></p>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
